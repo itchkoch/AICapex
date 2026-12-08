@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A source-linked ledger of AI infrastructure spending, projects and financing across 2025 and 2026.">
+<title>AI Capital Monitor</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap head"><a class="brand" href="./"><span class="mark" aria-hidden="true">↗</span> AI Capital Monitor</a><a href="#method">Methodology</a></div></header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">GLOBAL INFRASTRUCTURE RESEARCH</p>
+<h1>Where AI capital<br>is going<span>.</span></h1>
+<p class="intro">Follow reported spending, project commitments and financing. Trace each number back to its original disclosure.</p>
+<p class="snapshot" id="snapshot">2025–2026 research snapshot</p>
+</section>
+<section class="comparison" aria-labelledby="chart-title">
+<div><p class="eyebrow">REPORTED CAPEX</p><h2 id="chart-title">Nine-month comparison</h2><p>January–September figures in US$ billions. Company-wide CapEx includes AI and other spending. Definitions vary by company.</p><div class="legend"><span>2025</span><span>2026</span></div></div>
+<div id="chart" class="chart" aria-label="Reported capital expenditures by company"></div>
+</section>
+<section class="ledger" id="ledger">
+<div class="section-head"><div><p class="eyebrow">SOURCE-LINKED RECORDS</p><h2>Investment ledger</h2></div><button id="download" disabled>↓ Export filtered CSV</button></div>
+<nav class="tabs" aria-label="Ledger views">
+<button data-view="actuals" aria-pressed="true">Reported spending</button>
+<button data-view="projects" aria-pressed="false">Projects &amp; commitments</button>
+<button data-view="financing" aria-pressed="false">Financing flows</button>
+</nav>
+<p id="view-note"></p>
+<div class="filters">
+<label>Search<input id="search" type="search" placeholder="Investor, location, use…"></label>
+<label>Year<select id="year"><option value="">All years</option></select></label>
+<label id="group-label">Coverage<select id="group"><option value="">All</option></select></label>
+<label>Investor type<select id="type"><option value="">All types</option></select></label>
+</div>
+<p id="count" role="status">Loading records…</p>
+<div class="table-frame" tabindex="0" aria-label="Scrollable investment ledger">
+<table><thead id="columns"></thead><tbody id="rows"></tbody></table>
+</div>
+<noscript>The interactive ledger requires JavaScript. The raw dataset is available in <a href="./data/ledger.json">JSON format</a>.</noscript>
+</section>
+<section id="method" class="method">
+<div><p class="eyebrow">RESEARCH METHOD</p><h2>How to read the numbers</h2>
+<p>Use reported CapEx as the starting point. Add project and funding records as disclosures become available. Project amounts stay in their original currencies and may overlap each other or the corporate ledger.</p>
+<details><summary>Accounting, sources and coverage</summary><p>Coverage spans calendar years 2025–2026 through the snapshot date. Corporate records use period end and retain the issuer’s fiscal year and exact dates. The matched chart compares nine months ended September 30. Microsoft’s June year-end appears in the ledger.</p><p>Prefer filings for actuals and primary disclosures for projects. Update project milestones under a stable project ID and keep scope changes as linked records. Blank or undisclosed amounts stay unknown. For FX conversion in a later version, store the original currency, rate, date, source and conversion rule.</p></details>
+<details><summary>Five metrics for data center valuation</summary><ol>
+<li><strong>Power capacity.</strong> Record commissioned and contracted IT MW by phase. Record utility MW and PUE separately.</li>
+<li><strong>Compute inventory.</strong> Count installed accelerators by model and record purchase cost, utilization and refresh cycle.</li>
+<li><strong>Facility cost and scope.</strong> Use comparable build cost per IT MW and identify land, power, cooling and networking included in the figure.</li>
+<li><strong>Delivery timeline.</strong> Track energization and commissioning by phase, remaining CapEx and delays.</li>
+<li><strong>Commercial economics.</strong> Capture tenant, contracted revenue or rent, lease term, occupancy and operating costs.</li>
+</ol><p>For an income-based valuation, discount stabilized cash flows and deduct remaining investment. The calculator estimates build cost on the scope you enter.</p></details></div>
+<form class="calc" id="calc">
+<h3>Build-cost estimator</h3>
+<p>Enter assumptions for one phase in US dollars. Use IT load and keep hardware out of the facility rate.</p>
+<label>IT power (MW)<input name="mw" type="number" step="any" min="0.01" required placeholder="100"></label>
+<label>Facility cost per IT MW (US$M)<input name="rate" type="number" step="any" min="0.01" required placeholder="10"></label>
+<label>Accelerators and other excluded costs (US$M)<input name="extras" type="number" step="any" min="0" value="0" required></label>
+<button type="submit">Estimate build cost</button>
+<output id="estimate" aria-live="polite">IT MW × facility rate + additional costs</output>
+</form>
+</section>
+</main>
+<footer class="wrap">AI Capital Monitor <span>·</span> First research release <span>·</span> <a href="./data/ledger.json">Raw data</a></footer>
+</body>
+</html>
